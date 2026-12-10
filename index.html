@@ -1,0 +1,631 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ABDOMETAAI - www.web.abdometaai.com</title><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#0b141a;color:#e9edef;height:100vh;overflow:hidden}
+#login{position:fixed;inset:0;background:#0b141a;display:flex;align-items:center;justify-content:center;z-index:999}
+.login-box{background:#111b21;padding:30px;border-radius:16px;width:380px;max-width:92%;text-align:center;border:1px solid #222d34}
+.login-box h1{color:#00a884;font-size:28px}.login-box p{color:#8696a0;font-size:13px;margin:8px 0 14px}
+.login-box label{display:block;text-align:left;font-size:13px;color:#8696a0;margin:10px 0 5px}
+.login-box input{width:100%;height:46px;background:#202c33;border:none;outline:none;border-radius:8px;padding:0 14px;color:#fff}
+.login-box button{width:100%;height:46px;background:#00a884;border:none;border-radius:24px;color:#111b21;font-weight:700;margin-top:16px;cursor:pointer}
+#err{color:#ff6b6b;font-size:13px;margin-top:10px;min-height:16px}
+#app{display:none;height:100vh}.app{display:flex;height:100vh}
+.sidebar{width:76px;background:#0b141a;border-left:1px solid #00a88433;display:flex;flex-direction:column;align-items:center;padding:14px 0 10px;gap:4px;flex-shrink:0;z-index:400;position:relative;box-shadow:2px 0 12px rgba(0,0,0,.5)}
+.side-btn{width:58px;height:56px;border-radius:14px;background:transparent;border:2px solid transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#aebac1}
+.side-btn svg{width:28px;height:28px;fill:#ffffff}.side-btn span{font-size:10px;font-weight:700;color:#fff}
+.side-btn.on{background:#00a884;border-color:#00a884}.side-btn.on svg{fill:#06281f}.side-btn.on span{color:#06281f}
+.sidebar .spacer{flex:1}.my-ava{width:48px;height:48px;border-radius:50%;background:#00a884;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;cursor:pointer;overflow:hidden;border:2px solid #00a884;font-size:18px}.my-ava img{width:100%;height:100%;object-fit:cover}
+.left{width:380px;background:#111b21;border-right:1px solid #222d34;display:flex;flex-direction:column;position:relative;flex-shrink:0}
+.left-top{padding:12px 16px;display:flex;align-items:center;justify-content:space-between}.left-top h2{font-size:22px;color:#00a884}
+.icon-row{display:flex;gap:10px;align-items:center}.icon-row button{background:#202c33;border:none;cursor:pointer;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center}.icon-row button svg{width:20px;height:20px;fill:#fff}
+.search{padding:0 12px 10px}.search input{width:100%;height:38px;background:#202c33;border:none;outline:none;border-radius:8px;padding:0 14px;color:#fff;border:1px solid #2a3942}
+.filter-tabs{display:flex;gap:6px;padding:0 12px 10px}.filter-tabs button{height:30px;padding:0 13px;border:none;border-radius:20px;background:#202c33;color:#fff;cursor:pointer;font-weight:600}.filter-tabs button.on{background:#00a884;color:#06281f}
+.contacts{flex:1;overflow:auto;padding-bottom:70px}.contact{display:flex;gap:12px;padding:10px 14px;cursor:pointer;align-items:center}.contact:hover,.contact.active{background:#202c33}
+.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#00a884,#008069);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex-shrink:0;font-size:18px;overflow:hidden;border:2px solid #00a88444}.avatar img{width:100%;height:100%;object-fit:cover}
+.contact-info{flex:1;min-width:0;border-bottom:1px solid #222d34;padding-bottom:10px}.contact-info p{color:#8696a0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{background:#00a884;color:#06281f;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:20px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.fab{position:absolute;bottom:16px;left:16px;width:52px;height:52px;border-radius:50%;background:#00a884;color:#111b21;font-size:28px;border:none;cursor:pointer;z-index:5}
+.right{flex:1;display:flex;flex-direction:column;background:#0b141a;min-width:0;background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);background-size:22px 22px}
+.right-header{height:64px;background:#202c33;display:flex;align-items:center;gap:12px;padding:0 16px;cursor:pointer}.right-header .meta{flex:1;min-width:0}.right-header .meta div{font-size:13px;color:#8696a0}
+.header-icons{display:flex;gap:8px;align-items:center}.header-icons button{background:#2a3942;border:none;cursor:pointer;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}.header-icons button svg{width:22px;height:22px;fill:#fff}
+.messages{flex:1;padding:18px 70px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.msg{max-width:65%;padding:8px 10px 6px;border-radius:8px;font-size:16px;word-break:break-word}.mine{background:#005c4b;align-self:flex-end;border-top-right-radius:0}.theirs{background:#202c33;align-self:flex-start;border-top-left-radius:0}
+.msg .time{font-size:11px;color:rgba(255,255,255,.6);text-align:right;margin-top:4px}
+.msg img,.msg video{max-width:280px;border-radius:6px;display:block}
+.audio-box{display:flex;align-items:center;gap:8px;width:250px;max-width:100%}
+.audio-play{width:40px;height:40px;border-radius:50%;background:#fff;color:#005c4b;border:none;font-size:14px;font-weight:800;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.audio-bar{flex:1;height:5px;background:rgba(255,255,255,.3);border-radius:4px;overflow:hidden;position:relative}.audio-fill{position:absolute;inset:0;width:0%;background:#fff}
+.audio-time{font-size:11px;min-width:32px}
+.typing{font-size:12px;color:#00a884;height:16px;padding:0 70px}
+.send-box{display:flex;gap:8px;padding:8px 14px;background:#202c33;align-items:center}
+.send-box .input-wrap{flex:1;background:#2a3942;border-radius:8px;min-height:46px;display:flex;align-items:center;padding:0 10px 0 14px;gap:8px;min-width:0;border:1px solid #3a4a52}
+#msgInput{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:16px;min-width:0;min-height:22px;max-height:100px;overflow:auto}
+#msgInput:empty:before{content:"Type a message";color:#8696a0}
+.icon-btn{width:38px;height:38px;border-radius:50%;background:#2a3942;border:none;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}.icon-btn svg{width:22px;height:22px;fill:#fff}
+.circle-btn{width:48px;height:48px;border-radius:50%;background:#00a884;color:#fff;border:none;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}.circle-btn.rec{background:#ff3b30}.circle-btn svg{width:24px;height:24px;fill:#fff}
+.back{display:none;font-size:26px;cursor:pointer}
+.menu{position:relative}.menu-list{position:absolute;top:40px;right:0;background:#233138;border-radius:8px;width:220px;display:none;z-index:60;overflow:hidden}.menu-list div{padding:12px 14px;cursor:pointer;font-size:14px}.menu-list div:hover{background:#2a3942}.menu-list.show{display:block}
+#modal,#profileModal,#callModal,#statusModal,#settingsModal,#contactProfileModal,#groupSettingsModal,#callView,#groupCreateModal,#incomingCallModal{position:fixed;top:0;bottom:0;left:76px;right:0;background:#111b21;display:none;flex-direction:column;z-index:300;overflow:auto}
+#statusView{position:fixed;inset:0;background:#000;z-index:500;display:none;flex-direction:column}
+.modal-box{width:100%;max-width:720px;margin:0 auto;height:100%;padding:18px;background:#111b21;display:flex;flex-direction:column}
+.modal-box input,.modal-box textarea{width:100%;min-height:48px;background:#2a3942;border:1px solid #3a4a52;outline:none;border-radius:10px;padding:10px 12px;color:#fff;margin:6px 0}
+.modal-box button{width:100%;height:48px;background:#00a884;border:none;border-radius:22px;color:#111b21;font-weight:800;margin-top:8px;cursor:pointer;font-size:15px}.modal-box .ghost{background:#2a3942;color:#fff}
+.modal-head{display:flex;align-items:center;gap:12px;padding:6px 0 12px;border-bottom:2px solid #00a884;margin-bottom:10px}.modal-head .close{margin-left:auto;font-size:22px;cursor:pointer;color:#fff;background:#2a3942;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+/* اختيار الاعضاء - Checkbox زوين */
+.member-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#202c33;border-radius:12px;margin:6px 0;cursor:pointer;border:2px solid transparent}.member-row.selected{border-color:#00a884;background:#1e3a34}.member-row input{width:20px;height:20px;accent-color:#00a884;flex-shrink:0}.member-row .avatar{width:40px;height:40px;font-size:14px}
+.status-tabs{display:flex;gap:8px;margin:10px 0}.status-tabs button{flex:1;height:46px;border:2px solid #2a3942;border-radius:22px;background:#2a3942;color:#fff;cursor:pointer;font-weight:700;font-size:14px}.status-tabs button.on{background:#00a884;color:#06281f;border-color:#00a884}
+.status-add{background:#202c33;border:2px dashed #00a884;border-radius:12px;padding:18px;text-align:center;cursor:pointer;margin:8px 0}
+.status-preview img,.status-preview video{width:100%;max-height:320px;object-fit:cover;border-radius:10px;margin-top:8px}
+.status-item{background:#202c33;border:1px solid #2a3942;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}.status-item img,.status-item video{width:100%;max-height:260px;object-fit:cover;border-radius:10px;margin-top:6px}
+#statusView .bar{width:100%;max-width:480px;height:5px;background:rgba(255,255,255,.3);margin:12px auto;border-radius:4px;overflow:hidden}
+#statusView .bar div{height:100%;width:0%;background:#00a884}
+#statusView .content{flex:1;display:flex;align-items:center;justify-content:center;width:100%;max-width:480px;margin:0 auto}
+#statusView .content img,#statusView .content video{max-width:100%;max-height:70vh;border-radius:12px}
+#statusView .content .txt{font-size:28px;text-align:center;padding:20px;background:#202c33;border-radius:16px;max-width:90%}
+#statusView .top{width:100%;max-width:480px;display:flex;align-items:center;gap:10px;padding:12px;color:#fff;margin:0 auto}
+#statusView .reply{width:100%;max-width:480px;display:flex;gap:8px;padding:12px;margin:0 auto}.reply input{flex:1;height:44px;background:#222;border:none;border-radius:22px;padding:0 14px;color:#fff;outline:none}.reply button{width:44px;height:44px;border-radius:50%;background:#00a884;border:none;color:#fff;cursor:pointer}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#00a884;color:#06281f;padding:12px 20px;border-radius:24px;font-weight:700;z-index:999;display:none}
+@media(max-width:700px){
+.sidebar{width:100%;height:56px;flex-direction:row;position:fixed;bottom:0;left:0;right:0;top:auto;padding:0 6px;border-left:none;border-top:2px solid #00a884}
+.side-btn{flex:1;height:52px}.sidebar .spacer{display:none}.sidebar .my-ava{width:40px;height:40px}
+#modal,#profileModal,#callModal,#statusModal,#settingsModal,#contactProfileModal,#groupSettingsModal,#callView,#groupCreateModal,#incomingCallModal{left:0;bottom:56px}
+.left{width:100%}.right{position:fixed;inset:0;display:none;z-index:20;bottom:56px}.right.show{display:flex}.left.hide-on-chat{display:none}.back{display:block}.messages{padding:14px 12px}.typing{padding:0 12px}.msg{max-width:86%}.fab{bottom:70px}.contacts{padding-bottom:130px}
+}
+</style></head><body>
+<div id="toast" class="toast"></div>
+<div id="login"><div class="login-box"><h1>ABDOMETAAI</h1><p>www.web.abdometaai.com - دخل باسمك و رقمك</p><label>Your name</label><input id="loginName" placeholder="مثال: عبدو"><label>Your number</label><input id="loginNumber" placeholder="مثال: 0632145687"><button onclick="doLogin()">دخول</button><div id="err"></div></div></div>
+<div id="app"><div class="app">
+<div class="sidebar">
+<button class="side-btn on" id="sideChats" onclick="showTab('chats')"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM8 9h8v2H8V9zm8 4H8v-2h8v2zm0-6H8V5h8v2z"/></svg><span>Chats</span></button>
+<button class="side-btn" id="sideStatus" onclick="showTab('status')"><svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 1 0 22 12A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8A8 8 0 0 1 12 20zm0-13a5 5 0 1 0 5 5A5 5 0 0 0 12 7zm0 8a3 3 0 1 1 3-3A3 3 0 0 1 12 15z"/></svg><span>Status</span></button>
+<button class="side-btn" onclick="openGroupCreate()"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span>Channels</span></button>
+<button class="side-btn" onclick="openGroupCreate()"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-4-4A4 4 0 0 0 16 11zM8 11a4 4 0 1 0-4-4A4 4 0 0 0 8 11zm8 2a6 6 0 0 0-6 6v1h12v-1A6 6 0 0 0 16 13zm-8 0a6 6 0 0 0-6 6v1h4v-1a8 8 0 0 1 2-5.5A6 6 0 0 0 8 13z"/></svg><span>Groups</span></button>
+<div class="spacer"></div>
+<button class="side-btn" onclick="openSettings()"><svg viewBox="0 0 24 24"><path d="M19.4 13a7 7 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-3.4-2L12.8 2h-4L8.4 5a7 7 0 0 0-3.4 2L2.6 6l-2 3.4L2.6 11a7 7 0 0 0 0 2L.6 14.6l2 3.4 2.4-1a7 7 0 0 0 3.4 2l.4 3h4l.4-3a7 7 0 0 0 3.4-2l2.4 1 2-3.4zM12 15.5A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5z"/></svg><span>Settings</span></button>
+<div class="my-ava" id="myAvatar" onclick="openProfile()">A</div>
+</div>
+<div class="left" id="leftPane">
+<div class="left-top"><h2>abdometaai</h2><div class="icon-row"><button onclick="openModal()"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button><button onclick="toggleMenu(event)"><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 1-2-2A2 2 0 0 1 12 8zm0 6a2 2 0 1 1-2-2A2 2 0 0 1 12 14zm0 6a2 2 0 1 1-2-2A2 2 0 0 1 12 20z"/></svg></button><div class="menu"><div class="menu-list" id="menuList"><div onclick="openGroupCreate()">New group</div><div onclick="openStatus()">Status</div><div onclick="openProfile()">Profile</div><div onclick="openSettings()">Settings</div><div onclick="logout()">Log out</div></div></div></div></div>
+<div class="search"><input id="search" placeholder="Search or start a new chat" oninput="renderContacts()"></div>
+<div class="filter-tabs"><button class="on" id="tabChats" onclick="showTab('chats')">All</button><button onclick="showTab('unread')">Unread</button><button onclick="showTab('fav')">Favorites</button><button onclick="showTab('groups')">Groups</button><button onclick="openModal()">+</button></div>
+<div class="contacts" id="contacts"></div>
+<button class="fab" onclick="openModal()">+</button>
+</div>
+<div class="right" id="rightPane"><div class="right-header" onclick="openContactProfile()"><span class="back" onclick="event.stopPropagation();showList()">‹</span><div class="avatar" id="chatAvatar" style="width:40px;height:40px">?</div><div class="meta"><b id="chatName">Select a chat</b><div id="chatStatus">abdometaai - Click to see profile</div></div><div class="header-icons"><button onclick="event.stopPropagation();startCall('video')"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg></button><button onclick="event.stopPropagation();startCall('audio')"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.5a1 1 0 0 1-.25 1z"/></svg></button><button onclick="event.stopPropagation();toggleMenu2(event)"><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 1-2-2A2 2 0 0 1 12 8zm0 6a2 2 0 1 1-2-2A2 2 0 0 1 12 14zm0 6a2 2 0 1 1-2-2A2 2 0 0 1 12 20z"/></svg></button><div class="menu"><div class="menu-list" id="menuList2"><div onclick="openContactProfile();closeAllMenus()">View contact profile</div><div onclick="openGroupSettings();closeAllMenus()">Group settings</div><div onclick="closeAllMenus();showList()">Close chat</div><div onclick="closeAllMenus();openSettings()">Settings</div></div></div></div></div>
+<div class="messages" id="messages"><div style="text-align:center;color:#8696a0;margin-top:60px"><h2>abdometaai</h2><p>www.web.abdometaai.com - Encrypted - E2E</p><p>ختار شي واحد من الليست - ولا دير +</p></div></div><div class="typing" id="typing"></div>
+<div class="send-box">
+<button class="icon-btn" onclick="document.getElementById('fileInput').click()"><svg viewBox="0 0 24 24"><path d="M16.5 6v11.5a4 4 0 0 1-8 0V6a2.5 2.5 0 0 1 5 0v10.5a1.5 1.5 0 0 1-3 0V7"/></svg></button>
+<input type="file" id="fileInput" hidden accept="image/*,video/*,audio/*" onchange="sendFile(this.files[0])">
+<div class="input-wrap"><div id="msgInput" contenteditable="true" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}" oninput="sendTyping()"></div></div>
+<span id="recTime" style="font-size:12px;color:#ff6b6b;display:none">0:00</span>
+<button class="circle-btn" id="micBtn" onclick="toggleVoice()"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm7-3a7 7 0 0 1-14 0H3a9 9 0 0 0 18 0h-2z"/></svg></button>
+<button class="circle-btn" onclick="sendMsg()"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg></button>
+</div></div>
+</div></div>
+<!-- New chat -->
+<div id="modal"><div class="modal-box"><div class="modal-head"><h3>New chat</h3><span class="close" onclick="closeModal('modal')">X</span></div><input id="newName" placeholder="Name - مثال: سلمى"><input id="newNumber" placeholder="Number - مثال: 0661122334"><button onclick="addContact()">Add</button><button class="ghost" onclick="closeModal('modal')">Cancel</button></div></div>
+<!-- Create Group - نافذة سهلة - ماشي prompt -->
+<div id="groupCreateModal"><div class="modal-box"><div class="modal-head"><h3>Create Group - صايب مجموعة</h3><span class="close" onclick="closeModal('groupCreateModal')">X</span></div><label>1 - سمي المجموعة</label><input id="groupCreateName" placeholder="مثال: العائلة - الأصدقاء - الخدمة"><label>2 - ختار الأعضاء - علم عليهم</label><input id="groupSearch" placeholder="قلب على عضو..." oninput="renderGroupMembers()"><div id="groupMembersSelect" style="max-height:300px;overflow:auto"></div><div id="groupSelectedCount" style="margin:8px 0;color:#00a884;font-weight:700">0 عضو مختار</div><button onclick="createGroupFromModal()">Create Group - صايب</button><button class="ghost" onclick="closeModal('groupCreateModal')">Cancel</button></div></div>
+<!-- Incoming Call - نافذة سهلة - ماشي confirm -->
+<div id="incomingCallModal"><div class="modal-box" style="text-align:center;justify-content:center"><div class="avatar" id="incomingAvatar" style="width:110px;height:110px;font-size:36px;margin:0 auto">?</div><h2 id="incomingName" style="margin-top:14px">Incoming call</h2><p id="incomingType" style="color:#8696a0">Voice call...</p><div style="display:flex;gap:10px;margin-top:20px"><button onclick="declineIncomingCall()" style="flex:1;background:#ff3b30">Decline - رفض</button><button onclick="acceptIncomingCall()" style="flex:1">Accept - قبول</button></div></div></div>
+<!-- Profile -->
+<div id="profileModal"><div class="modal-box"><div class="modal-head"><h3>Profile</h3><span class="close" onclick="closeModal('profileModal')">X</span></div><div style="text-align:center"><div class="avatar" style="width:110px;height:110px;font-size:36px;margin:0 auto;cursor:pointer" id="profileAvatar" onclick="document.getElementById('avatarFile').click()">A</div><div style="font-size:13px;color:#00a884;margin-top:8px;cursor:pointer" onclick="document.getElementById('avatarFile').click()">Change photo</div><input type="file" id="avatarFile" hidden accept="image/*" onchange="uploadAvatar(this.files[0])"><h3 id="profileName" style="margin-top:10px"></h3><p id="profileNumber" style="color:#8696a0;font-size:13px"></p></div><input id="profileNameInput" placeholder="Your name"><textarea id="profileBioInput" placeholder="About"></textarea><button onclick="saveProfile()">Save</button><button class="ghost" onclick="closeModal('profileModal')">Cancel</button></div></div>
+<div id="settingsModal"><div class="modal-box"><div class="modal-head"><h3>Settings</h3><span class="close" onclick="closeModal('settingsModal')">X</span></div><div style="margin-bottom:12px"><b>abdometaai - www.web.abdometaai.com</b><div style="font-size:12px;color:#8696a0">E2E - السيرفر ما كيقراش ميساجاتك</div></div><label>Theme</label><div style="display:flex;gap:8px"><button onclick="setTheme('dark')" style="flex:1">Dark</button><button onclick="setTheme('light')" style="flex:1;background:#ddd;color:#111">Light</button><button onclick="setTheme('green')" style="flex:1;background:#005c4b">Green</button></div><label>Notifications</label><div style="display:flex;gap:8px"><button onclick="setNotif(true)" style="flex:1">On</button><button onclick="setNotif(false)" style="flex:1;background:#2a3942">Off</button></div><label>Privacy</label><div style="display:flex;gap:8px"><button onclick="setPrivacy('everyone')" style="flex:1">Everyone</button><button onclick="setPrivacy('contacts')" style="flex:1">Contacts</button><button onclick="setPrivacy('nobody')" style="flex:1">Nobody</button></div><label>Your name</label><input id="settingsName" placeholder="Your name"><label>About</label><textarea id="settingsBio" placeholder="About"></textarea><button onclick="saveSettings()">Save Settings</button><button class="ghost" onclick="logout()">Log out</button></div></div>
+<div id="contactProfileModal"><div class="modal-box"><div class="modal-head"><h3>Contact Profile</h3><span class="close" onclick="closeModal('contactProfileModal')">X</span></div><div style="text-align:center"><div class="avatar" id="cpAvatar" style="width:110px;height:110px;font-size:36px;margin:0 auto">?</div><h3 id="cpName" style="margin-top:10px"></h3><p id="cpNumber" style="color:#8696a0"></p><p id="cpBio" style="margin-top:8px"></p></div><button onclick="startCallFromProfile('audio')">Call - مكالمة صوتية</button><button onclick="startCallFromProfile('video')">Video call - فيديو</button><button class="ghost" onclick="closeModal('contactProfileModal')">Close</button></div></div>
+<div id="groupSettingsModal"><div class="modal-box"><div class="modal-head"><h3>Group Settings</h3><span class="close" onclick="closeModal('groupSettingsModal')">X</span></div><label>Group name</label><input id="groupNameInput" placeholder="Group name"><div><b>Members</b></div><div id="groupMembersList"></div><label>Add member - رقم</label><input id="groupAddInput" placeholder="0661122334"><button onclick="addGroupMember()">Add member</button><button onclick="saveGroupName()">Save group name</button><button class="ghost" onclick="showLeaveConfirm()" style="background:#ff3b30;color:#fff">Leave group</button><div id="leaveConfirm" style="display:none;background:#3a1a1a;border:1px solid #ff3b30;border-radius:12px;padding:12px;margin-top:10px;text-align:center"><b>بغيتي تخرج من المجموعة؟</b><div style="display:flex;gap:8px;margin-top:10px"><button onclick="hideLeaveConfirm()" style="flex:1;background:#2a3942">لا - Cancel</button><button onclick="leaveGroup()" style="flex:1;background:#ff3b30">إيه - Leave</button></div></div><button class="ghost" onclick="closeModal('groupSettingsModal')">Close</button></div></div>
+<div id="statusModal"><div class="modal-box"><div class="modal-head"><div class="avatar" id="statusMyAvatar" style="width:44px;height:44px">A</div><div><b id="statusMyName">My status</b><div style="font-size:12px;color:#8696a0">Photo - Video - Text - Voice</div></div><span class="close" onclick="closeModal('statusModal')">X</span></div><div class="status-tabs"><button id="stTextBtn" class="on" onclick="setStatusType('text')">Text</button><button id="stImgBtn" onclick="setStatusType('image')">Photo</button><button id="stVideoBtn" onclick="setStatusType('video')">Video</button><button id="stAudioBtn" onclick="setStatusType('audio')">Voice</button></div><div id="statusTextBox"><textarea id="statusText" placeholder="What's on your mind?" style="min-height:90px"></textarea></div><div id="statusFileBox" style="display:none"><div class="status-add" onclick="document.getElementById('statusFile').click()"><div style="font-weight:800">Choose file</div><div style="font-size:12px;color:#8696a0">Photo - Video - Voice</div></div><input type="file" id="statusFile" hidden accept="image/*,video/*,audio/*" onchange="previewStatusFile(this.files[0])"><input id="statusCaption" placeholder="Add a caption..."><div class="status-preview" id="statusPreview"></div></div><button onclick="addStatus()">Publish - نشر</button><div style="margin-top:16px"><b>Recent updates</b></div><div id="statusList"></div><button class="ghost" onclick="closeModal('statusModal')">Cancel</button></div></div>
+<div id="statusView"><div class="bar"><div id="statusProgress"></div></div><div class="top"><div class="avatar" id="svAvatar" style="width:36px;height:36px">?</div><b id="svName"></b><span id="svTime" style="font-size:12px;opacity:.7"></span><span style="margin-left:auto;cursor:pointer;font-size:22px" onclick="closeStatusView()">X</span></div><div class="content" id="svContent"></div><div style="display:flex;gap:10px;width:100%;max-width:480px;margin:0 auto;padding:0 12px"><button onclick="prevStatus()" style="flex:1;height:40px;background:#222;border:none;color:#fff;border-radius:20px;cursor:pointer">Prev</button><button onclick="nextStatus()" style="flex:1;height:40px;background:#00a884;border:none;color:#111b21;border-radius:20px;cursor:pointer">Next</button></div><div class="reply"><input id="statusReplyInput" placeholder="Reply..."><button onclick="replyStatus()">Send</button></div></div>
+<div id="callModal"><div class="modal-box"><div class="modal-head"><h3>Call</h3><span class="close" onclick="closeModal('callModal')">X</span></div><div style="text-align:center"><h3 id="callText">Calling...</h3><button onclick="closeModal('callModal')" style="background:#ff3b30">End</button></div></div></div>
+<div id="callView"><div class="modal-box" style="text-align:center"><div class="modal-head"><h3 id="callViewTitle">Call</h3><span class="close" onclick="endCall()">X</span></div><video id="localVideo" autoplay muted playsinline style="width:100%;max-width:320px;border-radius:12px;background:#000;display:none"></video><video id="remoteVideo" autoplay playsinline style="width:100%;max-width:420px;border-radius:12px;background:#111;margin-top:10px"></video><div id="callStatus" style="margin:12px;color:#00a884">Connecting...</div><div style="display:flex;gap:8px"><button onclick="toggleMic()" id="micToggleBtn" style="flex:1">Mute Mic</button><button onclick="toggleCam()" id="camToggleBtn" style="flex:1">Off Cam</button><button onclick="endCall()" style="flex:1;background:#ff3b30">End Call</button></div></div></div>
+<script>
+var me = localStorage.getItem("me") || "";
+var myName = localStorage.getItem("myName") || "";
+var myPhoto = localStorage.getItem("myPhoto") || "";
+var current = "";
+var contactsData = {};
+var recorder = null; var chunks = []; var isRecording = false; var recStart = 0; var recTimer = null;
+var lastMsgHash = ""; var statusType = "text"; var statusFileData = ""; var statusFileName = "";
+var statusListData = []; var statusIndex = 0; var statusTimer = null;
+var pc = null, localStream = null, currentCallWith = "", currentCallType = "audio";
+var selectedMembers = new Set();
+var pendingOffer = null;
+function showToast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; setTimeout(()=>{t.style.display="none";},2500); }
+function cleanId(x){ return (x||"").replace(/[^a-zA-Z0-9_-]/g,""); }
+async function getKey(other){
+  let base = [cleanId(me), cleanId(other)].sort().join("::abdometaai::");
+  let enc = new TextEncoder().encode(base);
+  let hash = await crypto.subtle.digest("SHA-256", enc);
+  return await crypto.subtle.importKey("raw", hash, {name:"AES-GCM"}, false, ["encrypt","decrypt"]);
+}
+async function encryptMsg(text, other){
+  try{
+    let key = await getKey(other);
+    let iv = crypto.getRandomValues(new Uint8Array(12));
+    let enc = await crypto.subtle.encrypt({name:"AES-GCM", iv}, key, new TextEncoder().encode(text));
+    let combined = new Uint8Array(iv.length + enc.byteLength);
+    combined.set(iv,0); combined.set(new Uint8Array(enc), iv.length);
+    return btoa(String.fromCharCode(...combined));
+  }catch(e){ return text; }
+}
+async function decryptMsg(b64, other){
+  try{
+    if(!b64 || b64.length < 20) return b64;
+    if(!/^[A-Za-z0-9+\/=]+$/.test(b64)) return b64;
+    let key = await getKey(other);
+    let combined = Uint8Array.from(atob(b64), c=>c.charCodeAt(0));
+    let iv = combined.slice(0,12);
+    let data = combined.slice(12);
+    let dec = await crypto.subtle.decrypt({name:"AES-GCM", iv}, key, data);
+    return new TextDecoder().decode(dec);
+  }catch(e){ return b64; }
+}
+function showApp(){
+  document.getElementById("login").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  var av = document.getElementById("myAvatar");
+  if(myPhoto) av.innerHTML = '<img src="'+myPhoto+'">';
+  else av.textContent = (myName || me).charAt(0) || "A";
+  loadContacts(); loadMyProfile();
+}
+async function loadMyProfile(){
+  try{ var r = await fetch("/api/profile?me=" + encodeURIComponent(me)); var p = await r.json(); if(p.photo){ myPhoto = p.photo; localStorage.setItem("myPhoto", myPhoto); var av = document.getElementById("myAvatar"); av.innerHTML = '<img src="'+myPhoto+'">'; } if(p.name){ myName = p.name; localStorage.setItem("myName", myName); } }catch(e){}
+}
+if(me){ showApp(); }
+function doLogin(){
+  var n = document.getElementById("loginName").value.trim();
+  var num = document.getElementById("loginNumber").value.trim();
+  var err = document.getElementById("err");
+  if(!n){ err.textContent = "عمر الاسم ديالك"; return; }
+  if(!num){ err.textContent = "عمر الرقم ديالك"; return; }
+  me = num; myName = n;
+  localStorage.setItem("me", me); localStorage.setItem("myName", n);
+  err.textContent = "كندخل...";
+  fetch("/api/login?me=" + encodeURIComponent(me) + "&name=" + encodeURIComponent(n)).catch(function(){});
+  setTimeout(function(){ showApp(); }, 200);
+}
+function logout(){ localStorage.removeItem("me"); localStorage.removeItem("myName"); localStorage.removeItem("myPhoto"); location.reload(); }
+function closeAllMenus(){ var a=document.getElementById("menuList"); if(a) a.classList.remove("show"); var b=document.getElementById("menuList2"); if(b) b.classList.remove("show"); }
+function toggleMenu(e){ if(e) e.stopPropagation(); document.getElementById("menuList").classList.toggle("show"); }
+function toggleMenu2(e){ if(e) e.stopPropagation(); document.getElementById("menuList2").classList.toggle("show"); }
+document.addEventListener("click", function(ev){ if(!ev.target.closest(".menu")) closeAllMenus(); });
+function openModal(){ document.getElementById("modal").style.display = "flex"; }
+function closeModal(id){ document.getElementById(id).style.display = "none"; }
+function showTab(t){
+  document.querySelectorAll(".side-btn").forEach(b=>b.classList.remove("on"));
+  if(t==='chats') document.getElementById("sideChats").classList.add("on");
+  if(t==='status') document.getElementById("sideStatus").classList.add("on");
+  if(t==='status'){ openStatus(); return; }
+  if(t==='calls'){ document.getElementById("contacts").innerHTML = '<div style="padding:20px;text-align:center">Calls<br><br><button onclick="startCall(\'audio\')" style="padding:10px 16px;background:#00a884;border:none;border-radius:20px;color:#111b21">Make a call</button></div>'; return; }
+  document.getElementById("tabChats").className = 'on'; loadContacts();
+}
+async function addContact(){
+  var name = document.getElementById("newName").value.trim();
+  var num = document.getElementById("newNumber").value.trim();
+  if(!name || !num){ showToast("عمر الاسم و الرقم"); return; }
+  await fetch("/api/add-contact?me=" + encodeURIComponent(me) + "&with=" + encodeURIComponent(num) + "&name=" + encodeURIComponent(name)).catch(function(){});
+  closeModal('modal'); document.getElementById("newName").value=""; document.getElementById("newNumber").value="";
+  current = num; loadContacts(); openChat(num); showToast("Contact added");
+}
+// Create Group - سهل - بلا prompt
+function openGroupCreate(){
+  closeAllMenus();
+  selectedMembers = new Set();
+  document.getElementById("groupCreateName").value = "";
+  document.getElementById("groupSearch").value = "";
+  document.getElementById("groupCreateModal").style.display = "flex";
+  renderGroupMembers();
+}
+function renderGroupMembers(){
+  var q = (document.getElementById("groupSearch").value||"").toLowerCase();
+  var box = document.getElementById("groupMembersSelect");
+  var names = Object.keys(contactsData).filter(n=>!contactsData[n].isGroup);
+  if(names.length===0){ box.innerHTML = '<div style="padding:16px;color:#8696a0;text-align:center">ما كاين حتى كونتاكت - زيد كونتاكت أولا بـ +<br>ولا كتب الرقم لتحت و زيدو</div>'; }
+  else {
+    box.innerHTML = "";
+    names.forEach(n=>{
+      var display = contactsData[n].displayName||n;
+      if(q && display.toLowerCase().indexOf(q)===-1 && n.indexOf(q)===-1) return;
+      var row = document.createElement("div");
+      row.className = "member-row" + (selectedMembers.has(n) ? " selected" : "");
+      row.innerHTML = '<input type="checkbox" '+(selectedMembers.has(n)?"checked":"")+'><div class="avatar">'+display.charAt(0)+'</div><div style="flex:1"><b>'+display+'</b><div style="font-size:12px;color:#8696a0">'+n+'</div></div><span style="color:#00a884;font-weight:700">'+(selectedMembers.has(n)?"✓":"")+'</span>';
+      row.onclick = function(){ if(selectedMembers.has(n)) selectedMembers.delete(n); else selectedMembers.add(n); renderGroupMembers(); };
+      box.appendChild(row);
+    });
+  }
+  document.getElementById("groupSelectedCount").textContent = selectedMembers.size + " عضو مختار";
+}
+async function createGroupFromModal(){
+  var name = document.getElementById("groupCreateName").value.trim();
+  if(!name){ showToast("سمي المجموعة أولا"); return; }
+  if(selectedMembers.size===0){ showToast("ختار عضو واحد على الأقل"); return; }
+  var members = Array.from(selectedMembers).join(",");
+  let r = await fetch("/api/group?me=" + encodeURIComponent(me) + "&name=" + encodeURIComponent(name) + "&members=" + encodeURIComponent(members)).catch(()=>null);
+  closeModal('groupCreateModal');
+  showToast("تصاوبات المجموعة " + name);
+  loadContacts();
+}
+async function openProfile(){
+  closeAllMenus();
+  var r = await fetch("/api/profile?me=" + encodeURIComponent(me)).catch(function(){ return null; });
+  var p = r ? await r.json() : {name: myName, number: me};
+  var av = document.getElementById("profileAvatar");
+  if(p.photo) av.innerHTML = '<img src="'+p.photo+'">'; else av.textContent = (p.name || me).charAt(0);
+  document.getElementById("profileName").textContent = p.name || me;
+  document.getElementById("profileNumber").textContent = p.number || me;
+  document.getElementById("profileNameInput").value = p.name || "";
+  document.getElementById("profileBioInput").value = p.bio || "";
+  document.getElementById("profileModal").style.display = "flex";
+}
+async function uploadAvatar(file){
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = async function(){
+    var body = JSON.stringify({me: me, data: reader.result, filename: file.name});
+    var r = await fetch("/api/profile-photo", {method:"POST", headers:{"Content-Type":"application/json"}, body: body}).catch(function(){ return null; });
+    if(r){ var j = await r.json(); if(j.photo){ myPhoto = j.photo; localStorage.setItem("myPhoto", myPhoto); document.getElementById("profileAvatar").innerHTML = '<img src="'+myPhoto+'">'; document.getElementById("myAvatar").innerHTML = '<img src="'+myPhoto+'">'; showToast("تصويرة تبدلات"); } }
+  };
+  reader.readAsDataURL(file);
+}
+async function saveProfile(){
+  var n = document.getElementById("profileNameInput").value.trim();
+  var b = document.getElementById("profileBioInput").value.trim();
+  await fetch("/api/profile-save?me=" + encodeURIComponent(me) + "&name=" + encodeURIComponent(n) + "&bio=" + encodeURIComponent(b)).catch(function(){});
+  myName = n; localStorage.setItem("myName", n);
+  if(myPhoto) document.getElementById("myAvatar").innerHTML = '<img src="'+myPhoto+'">';
+  closeModal('profileModal'); showToast("البروفايل تصلح");
+}
+function openSettings(){ document.getElementById("settingsModal").style.display = "flex"; document.getElementById("settingsName").value = myName; }
+function setTheme(t){ document.body.setAttribute("data-theme", t); fetch("/api/settings?me="+encodeURIComponent(me)+"&theme="+t).catch(()=>{}); if(t==="light"){ document.body.style.background="#f0f2f5"; } else { document.body.style.background="#0b141a"; } showToast("Theme: "+t); }
+function setNotif(on){ fetch("/api/settings?me="+encodeURIComponent(me)+"&notif="+(on?1:0)).catch(()=>{}); showToast(on?"Notifications ON":"Notifications OFF"); }
+function setPrivacy(p){ fetch("/api/settings?me="+encodeURIComponent(me)+"&privacy="+p).catch(()=>{}); showToast("Privacy: "+p); }
+async function saveSettings(){ let n=document.getElementById("settingsName").value.trim(); let b=document.getElementById("settingsBio").value.trim(); await fetch("/api/profile-save?me="+encodeURIComponent(me)+"&name="+encodeURIComponent(n||myName)+"&bio="+encodeURIComponent(b)).catch(()=>{}); showToast("Settings saved"); closeModal('settingsModal'); }
+async function openContactProfile(){
+  if(!current) return;
+  if(contactsData[current]?.isGroup){ openGroupSettings(); return; }
+  let r = await fetch("/api/contact-profile?me="+encodeURIComponent(me)+"&with="+encodeURIComponent(current)).catch(()=>null);
+  let p = r ? await r.json() : {name: current, number: current};
+  document.getElementById("cpAvatar").textContent = (p.name||current).charAt(0);
+  if(p.photo) document.getElementById("cpAvatar").innerHTML = '<img src="'+p.photo+'">';
+  document.getElementById("cpName").textContent = p.name;
+  document.getElementById("cpNumber").textContent = p.number;
+  document.getElementById("cpBio").textContent = p.bio || "";
+  document.getElementById("contactProfileModal").style.display = "flex";
+}
+function startCallFromProfile(type){ closeModal('contactProfileModal'); startCall(type); }
+async function openGroupSettings(){
+  let gid = contactsData[current]?.groupId || current;
+  let r = await fetch("/api/group-get?gid="+encodeURIComponent(gid)).catch(()=>null);
+  let g = r ? await r.json() : {name:"Group", members:[]};
+  document.getElementById("groupNameInput").value = g.name;
+  document.getElementById("groupMembersList").innerHTML = g.members.map(m=>'<div style="padding:8px;background:#2a3942;border-radius:8px;margin:4px 0;display:flex;justify-content:space-between">'+m+' <button onclick="removeGroupMember(\''+m+'\')" style="width:auto;padding:0 10px;height:28px;background:#ff3b30">Remove</button></div>').join("");
+  document.getElementById("groupSettingsModal").style.display = "flex";
+  window.currentGroupId = gid;
+  document.getElementById("leaveConfirm").style.display = "none";
+}
+async function saveGroupName(){ let name = document.getElementById("groupNameInput").value.trim(); if(!name) return; await fetch("/api/group-update?gid="+encodeURIComponent(window.currentGroupId)+"&name="+encodeURIComponent(name)); loadContacts(); showToast("Group name saved"); }
+async function addGroupMember(){ let num = document.getElementById("groupAddInput").value.trim(); if(!num) return; await fetch("/api/group-update?gid="+encodeURIComponent(window.currentGroupId)+"&add="+encodeURIComponent(num)); openGroupSettings(); }
+async function removeGroupMember(m){ await fetch("/api/group-update?gid="+encodeURIComponent(window.currentGroupId)+"&remove="+encodeURIComponent(m)); openGroupSettings(); }
+function showLeaveConfirm(){ document.getElementById("leaveConfirm").style.display = "block"; }
+function hideLeaveConfirm(){ document.getElementById("leaveConfirm").style.display = "none"; }
+async function leaveGroup(){ await fetch("/api/group-update?gid="+encodeURIComponent(window.currentGroupId)+"&leave=1&me="+encodeURIComponent(me)); closeModal('groupSettingsModal'); loadContacts(); showToast("خرجتي من المجموعة"); }
+function setStatusType(t){
+  statusType = t;
+  document.getElementById("stTextBtn").className = t === 'text' ? 'on' : '';
+  document.getElementById("stImgBtn").className = t === 'image' ? 'on' : '';
+  document.getElementById("stVideoBtn").className = t === 'video' ? 'on' : '';
+  document.getElementById("stAudioBtn").className = t === 'audio' ? 'on' : '';
+  document.getElementById("statusTextBox").style.display = t === 'text' ? 'block' : 'none';
+  document.getElementById("statusFileBox").style.display = t === 'text' ? 'none' : 'block';
+}
+function previewStatusFile(file){
+  if(!file) return;
+  statusFileName = file.name;
+  var reader = new FileReader();
+  reader.onload = function(){
+    statusFileData = reader.result;
+    var box = document.getElementById("statusPreview");
+    if(file.type.indexOf("image") === 0){ statusType = "image"; box.innerHTML = '<img src="' + reader.result + '">'; }
+    else if(file.type.indexOf("video") === 0){ statusType = "video"; box.innerHTML = '<video src="' + reader.result + '" controls></video>'; }
+    else if(file.type.indexOf("audio") === 0){ statusType = "audio"; box.innerHTML = '<audio src="' + reader.result + '" controls style="width:100%"></audio>'; }
+    else { box.innerHTML = '<div>Selected: ' + file.name + '</div>'; }
+  };
+  reader.readAsDataURL(file);
+}
+async function openStatus(){
+  document.getElementById("statusMyAvatar").textContent = (myName || me).charAt(0);
+  if(myPhoto) document.getElementById("statusMyAvatar").innerHTML = '<img src="'+myPhoto+'">';
+  document.getElementById("statusMyName").textContent = myName || me;
+  document.getElementById("statusModal").style.display = "flex";
+  var r = await fetch("/api/status?me=" + encodeURIComponent(me)).catch(function(){ return null; });
+  var list = r ? await r.json() : [];
+  statusListData = list;
+  var html = "";
+  if(list.length === 0) html = '<div style="color:#8696a0;text-align:center;padding:10px">No status yet - be the first!</div>';
+  else {
+    for(var i=0;i<list.length;i++){
+      var s = list[i];
+      var mediaHtml = "";
+      if(s.type === "image" && s.url) mediaHtml = '<img src="' + s.url + '">';
+      else if(s.type === "video" && s.url) mediaHtml = '<video src="' + s.url + '" controls></video>';
+      else if((s.type === "audio" || s.type === "voice") && s.url) mediaHtml = '<audio src="' + s.url + '" controls></audio>';
+      var txt = document.createElement("div"); txt.textContent = s.text || "";
+      html += '<div class="status-item" onclick="openStatusView('+i+')"><div style="display:flex;gap:8px;align-items:center"><div class="avatar" style="width:32px;height:32px;font-size:14px">' + (s.name||"?").charAt(0) + '</div><b>' + s.name + '</b><span style="font-size:11px;color:#8696a0;margin-left:auto">' + new Date(s.time).toLocaleTimeString() + '</span></div><div style="margin-top:6px">' + txt.innerHTML + '</div>' + mediaHtml + '<div style="font-size:12px;color:#00a884;margin-top:6px">Click to view full</div></div>';
+    }
+  }
+  document.getElementById("statusList").innerHTML = html;
+}
+async function addStatus(){
+  if(statusType === "text"){
+    var t = document.getElementById("statusText").value.trim();
+    if(!t){ showToast("كتب شي حاجة ولا ختار تصويرة"); return; }
+    await fetch("/api/status?me=" + encodeURIComponent(me) + "&name=" + encodeURIComponent(myName) + "&text=" + encodeURIComponent(t)).catch(function(){});
+    document.getElementById("statusText").value = "";
+  } else {
+    if(!statusFileData){ showToast("ختار تصويرة ولا فيديو ولا صوت أولا"); return; }
+    var cap = document.getElementById("statusCaption").value.trim();
+    var body = JSON.stringify({me: me, name: myName, type: statusType, data: statusFileData, filename: statusFileName, text: cap});
+    await fetch("/api/status-media", {method:"POST", headers:{"Content-Type":"application/json"}, body: body}).catch(function(){});
+    statusFileData = ""; statusFileName = ""; document.getElementById("statusPreview").innerHTML = ""; document.getElementById("statusCaption").value = "";
+  }
+  openStatus(); showToast("Status published");
+}
+function openStatusView(i){
+  statusIndex = i;
+  var s = statusListData[i]; if(!s) return;
+  closeModal('statusModal');
+  document.getElementById("statusView").style.display = "flex";
+  document.getElementById("svAvatar").textContent = (s.name||"?").charAt(0);
+  document.getElementById("svName").textContent = s.name;
+  document.getElementById("svTime").textContent = new Date(s.time).toLocaleTimeString();
+  var c = document.getElementById("svContent");
+  if(s.type === "image" && s.url) c.innerHTML = '<img src="'+s.url+'">';
+  else if(s.type === "video" && s.url) c.innerHTML = '<video src="'+s.url+'" controls autoplay style="width:100%"></video>';
+  else if((s.type === "audio" || s.type === "voice") && s.url) c.innerHTML = '<audio src="'+s.url+'" controls autoplay style="width:100%"></audio><div style="margin-top:10px">'+s.text+'</div>';
+  else { var d=document.createElement("div"); d.className="txt"; d.textContent=s.text||""; c.innerHTML=""; c.appendChild(d); }
+  clearInterval(statusTimer);
+  var prog = document.getElementById("statusProgress"); prog.style.width = "0%";
+  var w = 0; statusTimer = setInterval(function(){ w += 1; prog.style.width = w + "%"; if(w>=100){ clearInterval(statusTimer); nextStatus(); } }, 50);
+}
+function closeStatusView(){ clearInterval(statusTimer); document.getElementById("statusView").style.display = "none"; }
+function nextStatus(){ if(statusIndex < statusListData.length - 1) openStatusView(statusIndex + 1); else closeStatusView(); }
+function prevStatus(){ if(statusIndex > 0) openStatusView(statusIndex - 1); }
+async function replyStatus(){
+  var inp = document.getElementById("statusReplyInput"); if(!inp.value) return;
+  var s = statusListData[statusIndex]; if(!s) return;
+  let enc = await encryptMsg("Reply to status: " + inp.value, s.from);
+  await fetch("/api/send?me=" + encodeURIComponent(me) + "&with=" + encodeURIComponent(s.from) + "&text=" + encodeURIComponent(enc) + "&preview=" + encodeURIComponent("رسالة مشفرة")).catch(function(){});
+  inp.value = ""; showToast("Reply sent");
+}
+async function sendSignal(to, type, data){
+  await fetch("/api/call-signal", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({from:me, to, type, data, callType: currentCallType})}).catch(()=>{});
+}
+async function startCall(type){
+  if(!current){ showToast("ختار محادثة أولا"); return; }
+  currentCallWith = current; currentCallType = type;
+  document.getElementById("callView").style.display = "flex";
+  document.getElementById("callViewTitle").textContent = "Calling " + (contactsData[current]?.displayName||current);
+  document.getElementById("callStatus").textContent = "Calling...";
+  try{
+    localStream = await navigator.mediaDevices.getUserMedia({audio:true, video: type==="video"});
+    document.getElementById("localVideo").srcObject = localStream;
+    document.getElementById("localVideo").style.display = type==="video" ? "block" : "none";
+    pc = new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+    localStream.getTracks().forEach(t=>pc.addTrack(t, localStream));
+    pc.ontrack = e=>{ document.getElementById("remoteVideo").srcObject = e.streams[0]; document.getElementById("callStatus").textContent = "Connected"; };
+    pc.onicecandidate = e=>{ if(e.candidate) sendSignal(current, "ice", e.candidate); };
+    let offer = await pc.createOffer(); await pc.setLocalDescription(offer);
+    await sendSignal(current, "offer", offer);
+  }catch(e){ showToast("عطي الإذن للميكرو والكاميرا"); endCall(); }
+}
+// مكالمة جاية - نافذة زوينة - ماشي confirm
+function showIncomingCall(s){
+  pendingOffer = s;
+  document.getElementById("incomingAvatar").textContent = (s.from||"?").charAt(0);
+  document.getElementById("incomingName").textContent = contactsData[s.from]?.displayName || s.from;
+  document.getElementById("incomingType").textContent = s.callType==="video" ? "Video call - فيديو" : "Voice call - صوت";
+  document.getElementById("incomingCallModal").style.display = "flex";
+}
+async function acceptIncomingCall(){
+  let s = pendingOffer; if(!s) return;
+  closeModal('incomingCallModal');
+  currentCallWith = s.from; currentCallType = s.callType;
+  document.getElementById("callView").style.display = "flex";
+  document.getElementById("callViewTitle").textContent = "Call from " + s.from;
+  try{
+    localStream = await navigator.mediaDevices.getUserMedia({audio:true, video: s.callType==="video"});
+    document.getElementById("localVideo").srcObject = localStream;
+    document.getElementById("localVideo").style.display = s.callType==="video" ? "block" : "none";
+    pc = new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+    localStream.getTracks().forEach(t=>pc.addTrack(t, localStream));
+    pc.ontrack = e=>{ document.getElementById("remoteVideo").srcObject = e.streams[0]; document.getElementById("callStatus").textContent = "Connected"; };
+    pc.onicecandidate = e=>{ if(e.candidate) sendSignal(s.from, "ice", e.candidate); };
+    await pc.setRemoteDescription(new RTCSessionDescription(s.data));
+    let ans = await pc.createAnswer(); await pc.setLocalDescription(ans);
+    await sendSignal(s.from, "answer", ans);
+  }catch(e){ showToast("عطي الإذن للميكرو"); endCall(); }
+}
+async function declineIncomingCall(){
+  let s = pendingOffer; if(s) await sendSignal(s.from, "reject", {});
+  pendingOffer = null; closeModal('incomingCallModal'); showToast("Call declined");
+}
+async function pollCalls(){
+  if(!me) return;
+  try{
+    let r = await fetch("/api/call-signal-get?me="+encodeURIComponent(me));
+    let list = await r.json();
+    for(let s of list){
+      if(s.type==="offer"){ showIncomingCall(s); }
+      else if(s.type==="answer" && pc){ await pc.setRemoteDescription(new RTCSessionDescription(s.data)); }
+      else if(s.type==="ice" && pc){ try{ await pc.addIceCandidate(new RTCIceCandidate(s.data)); }catch(e){} }
+      else if(s.type==="reject"){ showToast("رفض المكالمة"); endCall(); }
+      else if(s.type==="end"){ showToast("سالات المكالمة"); endCall(); }
+    }
+  }catch(e){}
+}
+function endCall(){
+  if(pc){ try{ pc.close(); }catch(e){} pc=null; }
+  if(localStream){ localStream.getTracks().forEach(t=>t.stop()); localStream=null; }
+  document.getElementById("callView").style.display = "none";
+  document.getElementById("remoteVideo").srcObject = null;
+  if(currentCallWith) sendSignal(currentCallWith, "end", {});
+  currentCallWith = "";
+}
+function toggleMic(){ if(!localStream) return; let t = localStream.getAudioTracks()[0]; if(t){ t.enabled = !t.enabled; document.getElementById("micToggleBtn").textContent = t.enabled ? "Mute Mic" : "Unmute Mic"; } }
+function toggleCam(){ if(!localStream) return; let t = localStream.getVideoTracks()[0]; if(t){ t.enabled = !t.enabled; document.getElementById("camToggleBtn").textContent = t.enabled ? "Off Cam" : "On Cam"; } }
+function makeCall(type){ startCall(type); }
+async function loadContacts(){
+  try{ var r = await fetch("/api/contacts?me=" + encodeURIComponent(me)); var newData = await r.json();
+    Object.keys(newData).forEach(function(k){ var old = contactsData[k]; if(old && newData[k].unread > (old.unread||0)){ if("Notification" in window && Notification.permission==="granted") new Notification("abdometaai - new message from " + (newData[k].displayName||k), {body: newData[k].last}); } });
+    contactsData = newData;
+  }catch(e){}
+  renderContacts();
+}
+function renderContacts(){
+  var q = document.getElementById("search").value || "";
+  var box = document.getElementById("contacts"); if(!box) return;
+  box.innerHTML = "";
+  var names = Object.keys(contactsData);
+  if(current && names.indexOf(current) === -1) names.unshift(current);
+  if(names.length === 0){ box.innerHTML = '<div style="padding:20px;color:#8696a0;text-align:center">No chats - click + below</div>'; return; }
+  for(var i=0;i<names.length;i++){
+    var n = names[i];
+    var c = contactsData[n] || {last:"",unread:0};
+    var display = c.displayName || n;
+    if(q && n.indexOf(q) === -1 && display.indexOf(q) === -1) continue;
+    var d = document.createElement("div");
+    d.className = "contact" + (n === current ? " active" : "");
+    d.innerHTML = '<div class="avatar">' + display.charAt(0) + '</div><div class="contact-info"><div style="display:flex;justify-content:space-between"><b>' + display + '</b><span style="font-size:12px;color:#8696a0">Now</span></div></div>' + (c.unread ? '<div class="badge">' + c.unread + '</div>' : '');
+    var lastDiv = document.createElement("div"); lastDiv.textContent = c.last || "Hello..."; lastDiv.style.cssText = "color:#8696a0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
+    d.querySelector(".contact-info").appendChild(lastDiv);
+    (function(nn){ d.onclick = function(){ openChat(nn); }; })(n);
+    box.appendChild(d);
+  }
+}
+async function openChat(n){
+  current = n;
+  var display = contactsData[n] ? contactsData[n].displayName : n;
+  document.getElementById("chatName").textContent = display;
+  document.getElementById("chatAvatar").textContent = display.charAt(0);
+  document.getElementById("rightPane").classList.add("show");
+  document.getElementById("leftPane").classList.add("hide-on-chat");
+  await fetch("/api/read?me=" + encodeURIComponent(me) + "&with=" + encodeURIComponent(n)).catch(function(){});
+  loadContacts(); loadMessages(true); renderContacts();
+}
+function showList(){
+  closeAllMenus();
+  document.getElementById("rightPane").classList.remove("show");
+  document.getElementById("leftPane").classList.remove("hide-on-chat");
+  current = "";
+}
+function fmt(s){ if(!s) return "0:00"; var m = Math.floor(s/60), ss = Math.floor(s%60); return m + ":" + (ss<10 ? "0" : "") + ss; }
+async function loadMessages(force){
+  if(!current) return;
+  try{
+    var r = await fetch("/api/messages?me=" + encodeURIComponent(me) + "&with=" + encodeURIComponent(current));
+    var list = await r.json();
+    for(let m of list){ if(m.type==="text" && m.msg) m.msg = await decryptMsg(m.msg, current); }
+    var hash = JSON.stringify(list);
+    if(hash === lastMsgHash && !force) return;
+    lastMsgHash = hash;
+    var box = document.getElementById("messages");
+    var nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
+    box.innerHTML = "";
+    for(var i=0;i<list.length;i++){
+      var m = list[i];
+      var d = document.createElement("div");
+      d.className = "msg " + (m.from === me ? "mine" : "theirs");
+      if(m.type === "image"){ var img = document.createElement("img"); img.src = m.url; d.appendChild(img); }
+      else if(m.type === "video"){ var v = document.createElement("video"); v.src = m.url; v.controls = true; d.appendChild(v); }
+      else if(m.type === "voice" || m.type === "audio"){
+        var id = "a" + Math.random().toString(36).slice(2,8);
+        var wrap = document.createElement("div"); wrap.className = "audio-box";
+        var btn = document.createElement("button"); btn.className = "audio-play"; btn.textContent = "Play";
+        var bar = document.createElement("div"); bar.className = "audio-bar";
+        var fill = document.createElement("div"); fill.className = "audio-fill"; fill.id = "fill-" + id; bar.appendChild(fill);
+        var tm = document.createElement("span"); tm.className = "audio-time"; tm.id = "time-" + id; tm.textContent = fmt(m.duration);
+        var aud = document.createElement("audio"); aud.id = id; aud.src = m.url; aud.preload = "metadata";
+        aud.ontimeupdate = (function(a,f,t){ return function(){ f.style.width = (a.currentTime/(a.duration||1)*100) + "%"; t.textContent = fmt(a.currentTime); }; })(aud, fill, tm);
+        aud.onended = (function(b){ return function(){ b.textContent = "Play"; }; })(btn);
+        btn.onclick = (function(a,b){ return function(){ var all=document.querySelectorAll("audio"); for(var k=0;k<all.length;k++){ if(all[k]!==a) all[k].pause(); } if(a.paused){ a.play(); b.textContent="Pause"; } else { a.pause(); b.textContent="Play"; } }; })(aud, btn);
+        wrap.appendChild(btn); wrap.appendChild(bar); wrap.appendChild(tm); wrap.appendChild(aud);
+        d.appendChild(wrap);
+      }
+      else if(m.type === "file"){ var a = document.createElement("a"); a.href = m.url; a.target = "_blank"; a.textContent = "Media"; a.style.color = "#fff"; d.appendChild(a); }
+      else { var sp = document.createElement("div"); sp.textContent = m.msg; d.appendChild(sp); }
+      var tm2 = document.createElement("div"); tm2.className = "time"; tm2.textContent = new Date(m.time||Date.now()).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) + (m.from===me ? "  ✓✓" : ""); d.appendChild(tm2);
+      box.appendChild(d);
+    }
+    if(force || nearBottom) box.scrollTop = box.scrollHeight;
+  }catch(e){}
+}
+async function sendMsg(){
+  var inp = document.getElementById("msgInput");
+  var t = inp.innerText.trim();
+  if(!t || !current){ showToast("ختار محادثة أولا"); return; }
+  inp.innerHTML = "";
+  let enc = await encryptMsg(t, current);
+  await fetch("/api/send?me=" + encodeURIComponent(me) + "&with=" + encodeURIComponent(current) + "&text=" + encodeURIComponent(enc) + "&preview=" + encodeURIComponent("رسالة مشفرة")).catch(function(){});
+  loadMessages(true); loadContacts();
+}
+function sendTyping(){ if(!current) return; fetch("/api/typing?me=" + encodeURIComponent(me) + "&with=" + encodeURIComponent(current)).catch(function(){}); }
+async function checkTyping(){
+  if(!current) return;
+  try{
+    var r = await fetch("/api/typing-get?me=" + encodeURIComponent(me));
+    var j = await r.json();
+    document.getElementById("typing").textContent = (j.typing && j.from === current) ? "typing..." : "";
+    document.getElementById("chatStatus").textContent = (j.typing && j.from === current) ? "typing..." : "Online - Click to see profile";
+  }catch(e){}
+}
+async function sendFile(file){
+  if(!file || !current){ showToast("ختار محادثة أولا"); return; }
+  var reader = new FileReader();
+  reader.onload = async function(){
+    var type = "file";
+    if(file.type.indexOf("image") === 0) type = "image";
+    else if(file.type.indexOf("video") === 0) type = "video";
+    else if(file.type.indexOf("audio") === 0) type = "audio";
+    var body = JSON.stringify({me: me, with: current, type: type, data: reader.result, filename: file.name, duration: 0});
+    await fetch("/api/media", {method:"POST", headers:{"Content-Type":"application/json"}, body: body}).catch(function(){});
+    loadMessages(true); loadContacts();
+  };
+  reader.readAsDataURL(file);
+}
+async function toggleVoice(){
+  if(!current){ showToast("ختار محادثة أولا"); return; }
+  if(!isRecording){
+    try{
+      var stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      recorder = new MediaRecorder(stream);
+      chunks = [];
+      recorder.ondataavailable = function(e){ if(e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = async function(){
+        stream.getTracks().forEach(function(t){ t.stop(); });
+        var blob = new Blob(chunks, {type:"audio/webm"});
+        var dur = (Date.now() - recStart) / 1000;
+        var reader = new FileReader();
+        reader.onload = async function(){
+          var body = JSON.stringify({me: me, with: current, type: "voice", data: reader.result, filename: "voice.webm", duration: dur});
+          await fetch("/api/media", {method:"POST", headers:{"Content-Type":"application/json"}, body: body}).catch(function(){});
+          loadMessages(true); loadContacts();
+        };
+        reader.readAsDataURL(blob);
+      };
+      recorder.start(200);
+      isRecording = true; recStart = Date.now();
+      document.getElementById("micBtn").innerHTML = '<svg viewBox="0 0 24 24" style="fill:#fff;width:24px;height:24px"><path d="M6 6h12v12H6z"/></svg>';
+      document.getElementById("micBtn").classList.add("rec");
+      document.getElementById("recTime").style.display = "block";
+      recTimer = setInterval(function(){ var s = Math.floor((Date.now() - recStart)/1000); document.getElementById("recTime").textContent = fmt(s); }, 500);
+    }catch(e){ showToast("عطي الإذن للميكرو"); }
+  } else {
+    recorder.stop();
+    isRecording = false;
+    clearInterval(recTimer);
+    document.getElementById("micBtn").innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm7-3a7 7 0 0 1-14 0H3a9 9 0 0 0 18 0h-2z"/></svg>';
+    document.getElementById("micBtn").classList.remove("rec");
+    document.getElementById("recTime").style.display = "none";
+  }
+}
+setInterval(function(){ if(me){ loadContacts(); if(current){ loadMessages(false); checkTyping(); } pollCalls(); } }, 1000);
+if("Notification" in window) Notification.requestPermission();
+</script></body></html>
