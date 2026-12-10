@@ -253,9 +253,11 @@ const server = http.createServer((req,res)=>{
     return;
   }
   return send({ok:false, error:"not found"},404);
-});
-// جديد - خدام فالبيسي و فالانترنت بجوج:
+});// جديد - خدام فالبيسي و فالانترنت بجوج
 const PORT = process.env.PORT || 8000;
-server.listen(PORT,'0.0.0.0',()=>{ console.log('abdometaai خدام على Port '+PORT); });
-server.on('error', (e)=>{ console.log("Server error:", e.message); });
-process.on('uncaughtException', (e)=>{ console.log("Uncaught:", e.message); });
+if (require.main === module) {
+  server.listen(PORT, '0.0.0.0');
+}
+module.exports = (req, res) => {
+  server.emit('request', req, res);
+};
